@@ -4,6 +4,7 @@
 
 | Version | Supported |
 |---------|-----------|
+| v0.2.x | ✅ |
 | v0.1.x | ✅ |
 
 ## Reporting a Vulnerability（报告漏洞）
