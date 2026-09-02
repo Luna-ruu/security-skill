@@ -11,14 +11,17 @@
 - [x] 风险定级矩阵 references/severity-matrix.md（CVSS 4.0 + OWASP 2021）
 - [x] 示例输入/输出 examples/
 
-## 规划中
-
-### v0.2 pentest-risk-rater（漏洞风险定级助手）
+### v0.2 pentest-risk-rater（漏洞风险定级助手）✅
 
 输入漏洞描述，输出 CVSS 4.0 向量与等级、OWASP 映射、定级理由。
 
-- 目标：解决"定级凭感觉、客户不服"的痛点
-- 形态：独立技能，复用 severity-matrix.md
+- [x] 技能主文件 SKILL.md
+- [x] 计分脚本 scripts/cvss4_score.py（官方 cvss 库计算，杜绝手算误差）
+- [x] 指标选择指南 references/cvss4-metric-guide.md（逐指标选值规则）
+- [x] 风险定级矩阵 references/severity-matrix.md
+- [x] 示例输入/输出 examples/（4 类漏洞定级演示）
+
+## 规划中
 
 ### v0.3 evidence-sanitizer（证据整理与脱敏工具）
 

@@ -5,7 +5,7 @@
 > 网络安全渗透测试的 Agent 技能库（Agent Skills）。
 > 把渗透测试里重复性高的标准流程做成 AI 智能体技能。
 
-**当前状态**：v0.1 · 首个技能已发布（渗透测试报告生成器）
+**当前状态**：v0.2 · 两个技能已发布（渗透测试报告生成器 + 漏洞风险定级助手）
 
 ## 演示
 
@@ -35,6 +35,7 @@
 | 技能 | 说明 | 状态 |
 |------|------|------|
 | [pentest-report-generator](./skills/pentest-report-generator/) | 渗透测试报告生成器：输入结构化发现，输出专业合规的测试报告 | ✅ v0.1 |
+| [pentest-risk-rater](./skills/pentest-risk-rater/) | 漏洞风险定级助手：输入漏洞描述，输出 CVSS 4.0 向量 + 脚本计算分数 + OWASP 映射 + 定级理由 | ✅ v0.2 |
 
 ## 快速开始
 
@@ -77,21 +78,31 @@ security-skill/
 ├── scripts/
 │   └── validate.py            # 输入校验脚本（闸门 1/2 + 红线检测）
 ├── skills/
-│   └── pentest-report-generator/
+│   ├── pentest-report-generator/
+│   │   ├── SKILL.md           # 技能主文件
+│   │   ├── references/
+│   │   │   ├── report-template.md   # 报告模板
+│   │   │   ├── severity-matrix.md   # 风险定级矩阵
+│   │   │   └── data-sanitization.md # 数据脱敏规范
+│   │   └── examples/
+│   │       ├── input.json     # 示例输入
+│   │       └── output.md      # 示例输出
+│   └── pentest-risk-rater/
 │       ├── SKILL.md           # 技能主文件
+│       ├── scripts/
+│       │   └── cvss4_score.py # CVSS 4.0 计分脚本（官方库计算）
 │       ├── references/
-│       │   ├── report-template.md   # 报告模板
-│       │   ├── severity-matrix.md   # 风险定级矩阵
-│       │   └── data-sanitization.md # 数据脱敏规范
+│       │   ├── cvss4-metric-guide.md # 向量指标选择指南
+│       │   └── severity-matrix.md    # 风险定级矩阵
 │       └── examples/
-│           ├── input.json     # 示例输入
-│           └── output.md      # 示例输出
+│           ├── input.json     # 示例输入（漏洞描述）
+│           └── output.md      # 示例输出（定级结果）
 ```
 
 ## 路线图
 
 - [x] v0.1 渗透测试报告生成器
-- [ ] v0.2 漏洞风险定级助手（CVSS 4.0 自动打分）
+- [x] v0.2 漏洞风险定级助手（CVSS 4.0 自动打分）
 - [ ] v0.3 证据整理与脱敏工具
 - [ ] v0.4 扫描结果解析与摘要（Nmap / Burp / nuclei）
 - [ ] v1.0 技能库稳定版 + 企业版能力
