@@ -20,7 +20,7 @@ OWASP_2021 = {
     "A01", "A02", "A03", "A04", "A05",
     "A06", "A07", "A08", "A09", "A10",
 }
-REQUIRED_FINDING_FIELDS = {"id", "name", "location", "severity", "cvss", "owasp", "evidence"}
+REQUIRED_FINDING_FIELDS = {"id", "name", "location", "severity", "owasp", "evidence"}
 REQUIRED_AUTH_FIELDS = {"target", "client", "auth_ref", "test_period"}
 
 # 数据提取型载荷特征（禁止保留，见 data-sanitization.md）
@@ -88,13 +88,14 @@ def validate(data: dict) -> tuple[list[str], list[str]]:
                     f"应降级为待验证（闸门 2）"
                 )
 
-        # CVSS 分数
-        try:
-            cvss = float(f["cvss"])
-            if not 0.0 <= cvss <= 10.0:
-                errors.append(f"{prefix} CVSS 分数越界: {f['cvss']}")
-        except (TypeError, ValueError):
-            errors.append(f"{prefix} CVSS 分数非法: {f['cvss']}")
+        # CVSS 分数（可选：有则校验，缺失由 risk-rater 补分）
+        if "cvss" in f and f["cvss"] not in (None, ""):
+            try:
+                cvss = float(f["cvss"])
+                if not 0.0 <= cvss <= 10.0:
+                    errors.append(f"{prefix} CVSS 分数越界: {f['cvss']}")
+            except (TypeError, ValueError):
+                errors.append(f"{prefix} CVSS 分数非法: {f['cvss']}")
 
         # OWASP 映射
         ow = str(f["owasp"])

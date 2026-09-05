@@ -5,7 +5,7 @@
 > 网络安全渗透测试的 Agent 技能库（Agent Skills）。
 > 把渗透测试里重复性高的标准流程做成 AI 智能体技能。
 
-**当前状态**：v0.2 · 两个技能已发布（渗透测试报告生成器 + 漏洞风险定级助手）
+**当前状态**：v0.4 · 四个技能已发布（报告生成器 + 风险定级助手 + 证据脱敏工具 + 扫描结果解析器）
 
 ## 演示
 
@@ -36,6 +36,8 @@
 |------|------|------|
 | [pentest-report-generator](./skills/pentest-report-generator/) | 渗透测试报告生成器：输入结构化发现，输出专业合规的测试报告 | ✅ v0.1 |
 | [pentest-risk-rater](./skills/pentest-risk-rater/) | 漏洞风险定级助手：输入漏洞描述，输出 CVSS 4.0 向量 + 脚本计算分数 + OWASP 映射 + 定级理由 | ✅ v0.2 |
+| [evidence-sanitizer](./skills/evidence-sanitizer/) | 证据整理与脱敏：把原始证据（日志/请求包/工具输出）处理成可放进报告的脱敏片段 | ✅ v0.3 |
+| [scanner-parser](./skills/scanner-parser/) | 扫描结果解析：把 nmap / nuclei 输出转成结构化 findings，直接喂报告生成器 | ✅ v0.4 |
 
 ## 快速开始
 
@@ -97,14 +99,22 @@ security-skill/
 │       └── examples/
 │           ├── input.json     # 示例输入（漏洞描述）
 │           └── output.md      # 示例输出（定级结果）
+│   └── evidence-sanitizer/
+│       ├── SKILL.md           # 技能主文件
+│       ├── references/
+│       │   └── sanitization-rules.md # 脱敏规则与检查清单
+│       └── examples/
+│           ├── input-raw.md          # 原始证据（未处理）
+│           └── output-sanitized.md   # 脱敏后证据（可直接入报告）
 ```
 
 ## 路线图
 
 - [x] v0.1 渗透测试报告生成器
 - [x] v0.2 漏洞风险定级助手（CVSS 4.0 自动打分）
-- [ ] v0.3 证据整理与脱敏工具
-- [ ] v0.4 扫描结果解析与摘要（Nmap / Burp / nuclei）
+- [x] v0.3 证据整理与脱敏工具
+- [x] v0.4 扫描结果解析与摘要（Nmap / nuclei）
+- [ ] v0.5 报告生成器集成 Burp 导出
 - [ ] v1.0 技能库稳定版 + 企业版能力
 
 详细规划见 [docs/roadmap.md](./docs/roadmap.md)。

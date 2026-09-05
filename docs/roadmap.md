@@ -21,21 +21,28 @@
 - [x] 风险定级矩阵 references/severity-matrix.md
 - [x] 示例输入/输出 examples/（4 类漏洞定级演示）
 
-## 规划中
-
-### v0.3 evidence-sanitizer（证据整理与脱敏工具）
+### v0.3 evidence-sanitizer（证据整理与脱敏工具）✅
 
 输入原始证据（日志、请求包、截图文本），输出脱敏后、可放入报告的证据片段。
 
-- 目标：解决报告写作最耗时的证据整理环节
-- 合规要点：自动识别并脱敏 Cookie、Token、凭据、真实 IP
+- [x] 技能主文件 SKILL.md
+- [x] 脱敏规则 references/sanitization-rules.md（类型识别表 + 保留/移除边界 + 检查清单）
+- [x] 示例 examples/（4 类原始证据 → 脱敏后对照：请求包/日志/工具输出/接口响应）
 
-### v0.4 scanner-parser（扫描结果解析器）
+### v0.4 scanner-parser（扫描结果解析器）✅
 
-输入 Nmap / Burp / nuclei 原始输出，输出结构化发现 JSON（可直接喂给报告生成器）。
+输入 Nmap / nuclei 原始输出，输出结构化发现 JSON（可直接喂给报告生成器）。
 
-- 目标：打通"扫描 → 结构化发现 → 报告"全链路
-- 形态：多工具解析规则 + 统一 schema
+- [x] 技能主文件 SKILL.md
+- [x] 解析指南 references/parser-guide.md（nmap/nuclei 字段映射、过滤去重、合规约束）
+- [x] 示例 examples/（nmap 文本 + nuclei jsonl → findings JSON）
+- [x] 输出与 report-generator 输入 schema 打通（cvss 字段改为可选，由 risk-rater 补分）
+
+### v0.5 Burp 导出支持（规划）
+
+- 待收集真实 Burp 导出样例后补充解析规则（格式不标准，不凭空猜）
+
+## 规划中
 
 ### v1.0 稳定版
 

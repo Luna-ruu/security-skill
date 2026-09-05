@@ -1,0 +1,27 @@
+# nmap 扫描输出（示例输入）
+
+> 授权范围：*.shop.example.com（AUTH-2026-001）。以下为 nmap -sV 扫描结果节选。
+
+```
+Starting Nmap 7.94 ( https://nmap.org ) at 2026-09-05 09:30 CST
+Nmap scan report for shop.example.com (10.20.33.41)
+Host is up (0.045s latency).
+Not shown: 995 closed tcp ports (reset)
+PORT     STATE    SERVICE    VERSION
+22/tcp   open     ssh        OpenSSH 7.4 (protocol 2.0)
+80/tcp   open     http       nginx 1.16.1
+443/tcp  open     https      nginx 1.16.1
+8080/tcp open     http-proxy nginx 1.16.1
+8443/tcp open     https-alt  nginx 1.16.1
+Service Info: OS: Linux
+
+Nmap scan report for staging.shop.example.com (10.20.33.55)
+Host is up (0.078s latency).
+Not shown: 998 closed tcp ports (reset)
+PORT     STATE    SERVICE    VERSION
+22/tcp   open     ssh        OpenSSH 7.4 (protocol 2.0)
+8080/tcp open     http-proxy Apache Tomcat 8.5.38
+Service Info: OS: Linux
+
+Nmap done: 2 IP addresses (2 hosts up) scanned in 42.31 seconds
+```

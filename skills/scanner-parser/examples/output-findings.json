@@ -1,0 +1,73 @@
+{
+  "authorization": {
+    "target": "shop.example.com, staging.shop.example.com",
+    "client": "Acme Corp",
+    "auth_ref": "AUTH-2026-001",
+    "test_period": "2026-09-05",
+    "scope": "*.shop.example.com only, third-party CDN and payment provider excluded"
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "name": "Apache Log4j RCE (CVE-2021-44228)",
+      "location": "https://10.20.33.x:8443/",
+      "severity": "critical",
+      "owasp": "A06:2021-Vulnerable and Outdated Components",
+      "description": "nuclei 模板 CVE-2021-44228 命中：目标运行存在 Log4j2 JNDI 注入漏洞的组件，攻击者可远程触发 JNDI 查询执行任意代码。",
+      "evidence": "nuclei matched-at: https://10.20.33.x:8443/（matcher-status: true）",
+      "impact": "未认证远程代码执行，可完全控制目标应用服务器。",
+      "fix": "升级 Log4j2 至 2.17.1+；若无法立即升级，配置 JNDI 禁用（-Dlog4j2.formatMsgNoLookups=true）并部署 WAF 拦截 JNDI 载荷。",
+      "verification_status": "待人工验证：当前仅有 nuclei 模板命中，需补充手工请求/响应证据后方可作为报告正文定级依据（闸门 2）"
+    },
+    {
+      "id": "F-002",
+      "name": "Apache Struts2 RCE (CVE-2017-5638)",
+      "location": "http://10.20.33.x:8080/struts2-showcase/",
+      "severity": "critical",
+      "owasp": "A06:2021-Vulnerable and Outdated Components",
+      "description": "nuclei 模板 CVE-2017-5638 命中：staging 环境运行存在 Jakarta Multipart 解析器漏洞的 Struts2 组件，可导致远程代码执行。",
+      "evidence": "nuclei matched-at: http://10.20.33.x:8080/struts2-showcase/（matcher-status: true）",
+      "impact": "未认证远程代码执行，可完全控制 staging 应用服务器。",
+      "fix": "升级 Struts2 至 2.5.10.1+；staging 若为测试环境，确认无真实数据后按风险接受或下线。",
+      "verification_status": "待人工验证：当前仅有 nuclei 模板命中，需补充手工请求/响应证据后方可作为报告正文定级依据（闸门 2）"
+    },
+    {
+      "id": "F-003",
+      "name": "后台默认口令登录（nuclei default-login 命中）",
+      "location": "https://10.20.33.x:8443/admin/login",
+      "severity": "high",
+      "owasp": "A07:2021-Identification and Authentication Failures",
+      "description": "nuclei 模板 default-login 命中：管理后台存在可使用默认凭据登录的账号。",
+      "evidence": "nuclei matched-at: https://10.20.33.x:8443/admin/login（matcher-status: true）；凭据已脱敏。",
+      "impact": "攻击者可凭默认口令进入管理后台，获取管理权限。",
+      "fix": "禁用/强制修改所有默认凭据；对管理后台启用多因素认证与访问控制。"
+    }
+  ],
+  "scope": {
+    "assets": [
+      "10.20.33.x:22 (ssh, OpenSSH 7.4)",
+      "10.20.33.x:80 (http, nginx 1.16.1)",
+      "10.20.33.x:443 (https, nginx 1.16.1)",
+      "10.20.33.x:8080 (http-proxy, nginx 1.16.1)",
+      "10.20.33.x:8443 (https-alt, nginx 1.16.1)",
+      "10.20.33.x:22 (ssh, OpenSSH 7.4, staging)",
+      "10.20.33.x:8080 (http-proxy, Apache Tomcat 8.5.38, staging)"
+    ],
+    "tools": ["nmap", "nuclei"]
+  },
+  "notes": [
+    "nuclei 的 info 级发现（Missing Security Headers、Nginx Version Detection）已移入附录：前者非漏洞仅加固建议，后者 matcher-status 为 false 未收录。",
+    "nmap 仅产出资产清单（scope.assets），开放端口不作为漏洞正文。",
+    "OpenSSH 7.4 / nginx 1.16.1 / Tomcat 8.5.38 版本较旧，建议人工确认是否存在对应 CVE 后再补充定级。"
+  ],
+  "appendix": {
+    "info_findings": [
+      {
+        "name": "Missing Security Headers",
+        "location": "https://10.20.33.x:8443/",
+        "severity": "info",
+        "note": "加固建议，非漏洞。可结合 evidence-sanitizer 与 report-generator 输出为低危加固项。"
+      }
+    ]
+  }
+}
