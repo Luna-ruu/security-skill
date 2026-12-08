@@ -1,0 +1,15 @@
+[project]
+name = "security-skill"
+version = "0.5.0"
+description = "Defensive Agent Skills for authorized penetration testing workflows"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["cvss>=3.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

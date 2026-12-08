@@ -2,6 +2,15 @@
 __pycache__/
 *.pyc
 *.pyo
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# 测试与覆盖率产物
+.coverage
+htmlcov/
+tests/.scratch/
 
 # 临时文件
 .tmp_test/

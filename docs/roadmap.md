@@ -38,7 +38,17 @@
 - [x] 示例 examples/（nmap 文本 + nuclei jsonl → findings JSON）
 - [x] 输出与 report-generator 输入 schema 打通（cvss 字段改为可选，由 risk-rater 补分）
 
-### v0.5 Burp 导出支持（规划）
+### v0.5 工程化 ✅
+
+把合规闸门从提示词约束变成可执行脚本，并补齐回归测试。
+
+- [x] `scripts/validate.py` 增加 `--strict` / `--json`，补 severity 与 CVSS 一致性校验
+- [x] `scripts/render_report.py`：白名单字段渲染 + HTML 转义 + 长度截断，校验失败拒绝生成
+- [x] `tests/`：27 个用例（校验规则、退出码、CVSS 档位、渲染闸门）
+- [x] `.github/workflows/ci.yml`：3.10/3.11/3.12 矩阵 + 冒烟
+- [x] `pyproject.toml` / `requirements*.txt` / `CHANGELOG.md`
+
+### v0.6 Burp 导出支持（规划）
 
 - 待收集真实 Burp 导出样例后补充解析规则（格式不标准，不凭空猜）
 
@@ -60,6 +70,6 @@
 
 ## 开放问题
 
-- [ ] 是否接入 CI 对 SKILL.md 做结构校验
+- [x] 是否接入 CI 对 SKILL.md 做结构校验
 - [ ] 是否提供在线 Demo（报告生成演示页）
 - [ ] 是否支持多语言报告模板（EN / 中）
