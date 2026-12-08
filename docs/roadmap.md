@@ -44,7 +44,7 @@
 
 - [x] `scripts/validate.py` 增加 `--strict` / `--json`，补 severity 与 CVSS 一致性校验
 - [x] `scripts/render_report.py`：白名单字段渲染 + HTML 转义 + 长度截断，校验失败拒绝生成
-- [x] `tests/`：27 个用例（校验规则、退出码、CVSS 档位、渲染闸门）
+- [x] `tests/`：28 个用例（校验规则、退出码、CVSS 档位、渲染闸门）
 - [x] `.github/workflows/ci.yml`：3.10/3.11/3.12 矩阵 + 冒烟
 - [x] `pyproject.toml` / `requirements*.txt` / `CHANGELOG.md`
 
